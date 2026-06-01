@@ -8,4 +8,4 @@ app.use(express.json())
 
 routes(app)
 
-app.listen(3000, () => { console.log("Servidor online!")})
+app.listen(3000, () => { console.log("Servidor online!") })

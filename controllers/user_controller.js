@@ -1,29 +1,28 @@
 const User = require('../models/user')
 
+class UserController{
+  static async create(req, res) {
+    const { login, password, age, user_role } = req.body
+    
+    let user = await User.create({ login, password, age, user_role })
+    await user.save()
 
-class UserController {
-    static async create(req, res) {
-        const { login, password, age } = req.body
+    res.json({success: true, user:user})
+  }
 
-        let user = await User.create({ login, password, age})
-        await user.save()
+  static async authenticate(req, res) {
+    const { login, password } = req.body
 
-        res.json({sucess: true})
+    let user = await User.findOne({
+      where: {login, password}
+    })
+
+    if (user) {
+      res.json({success: true, user: user})
+    } else {
+      res.json({success: false})
     }
+  }
+}
 
-    static async authenticate(req, res) {
-        const {login, password } = req.body
-
-        let user = await User.findiOne({
-            where: {login, password}
-        })
-
-        if (user) {
-            res.json({sucess: true, userID: user.id})
-        } else {
-            res.json({sucess: false})
-        }
-        }
-    }
-
-    module.exports = UserController
+module.exports = UserController

@@ -12,7 +12,7 @@ module.exports = {
       login: {
         type: Sequelize.STRING
       },
-      pasaword: {
+      password: {
         type: Sequelize.STRING
       },
       createdAt: {
